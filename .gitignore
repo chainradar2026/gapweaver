@@ -1,0 +1,23 @@
+# 비밀값: 절대 올리지 않음 (.env.example만 올림)
+.env
+.env.*
+!.env.example
+
+# 설치 파일·가상환경
+node_modules/
+.venv/
+
+# Vercel 로컬 설정
+.vercel/
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 저장소에 넣지 않는 자료
+01_lab/
+02_images/
+*.zip
+
+# 운영체제 부산물
+.DS_Store
+Thumbs.db
