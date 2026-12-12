@@ -85,6 +85,22 @@
   footer p { margin: 2px 0; }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
   .save-status { color: var(--muted); }
+  .demo-link {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 14px;
+    padding: 8px 18px 8px 8px; border-radius: 999px; text-decoration: none;
+    background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(31, 95, 139, 0.25);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .demo-link:hover { background: #184c70; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(31, 95, 139, 0.3); }
+  .demo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .demo-link .play {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; background: #fff;
+    display: grid; place-items: center;
+  }
+  .demo-link .play svg { margin-left: 3px; }
+  .demo-link .txt { display: flex; flex-direction: column; line-height: 1.25; }
+  .demo-link .txt b { font-size: 16px; }
+  .demo-link .txt small { font-size: 13px; opacity: .85; }
   .save-status.off { color: var(--warn-ink); }
   button {
     font: inherit; cursor: pointer;
@@ -163,6 +179,10 @@
       <button type="button" id="real-btn">실제 논문 예시</button>
       <button type="button" id="reset-btn">초기화</button>
     </div>
+    <a class="demo-link" href="https://youtu.be/uKVN_YbQi8w" target="_blank" rel="noopener noreferrer">
+      <span class="play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0 L14 8 L0 16 Z" fill="#d93025"/></svg></span>
+      <span class="txt"><b>데모 영상 보기</b><small>처음부터 끝까지 1분 13초 · YouTube 새 탭</small></span>
+    </a>
     <p class="save-status" id="example-status" aria-live="polite"></p>
   </header>
 

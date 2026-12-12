@@ -1,3 +1,23 @@
+# 보안 점검 (2026-12-12, 4차: 데모 영상 버튼 추가 후)
+범위: 03_results/site (파일 6개: index.html, app.js, package.json, api/_lib.js, api/analyze.js, api/generate.js)
+
+## 확실한 문제
+확실한 문제 없음.
+
+## 확인했지만 괜찮은 것
+- 비밀값: `sk-ant` 같은 키 값 없음. `ANTHROPIC_API_KEY`는 환경변수 이름뿐이라 문제가 아님.
+- 개인정보: 전화번호·이메일·주민번호 꼴 없음. 상단의 이름·학번은 사용자가 요청해 넣은 본인 정보(이전 점검과 같음).
+- 화면에 그대로 넣는 입력: innerHTML·insertAdjacentHTML·document.write 사용 없음.
+- 외부에서 불러오는 것: 새로 생긴 것은 데모 영상 링크(https://youtu.be/uKVN_YbQi8w) 하나. 불러오는 것(스크립트·iframe)이 아니라 누를 때만 열리는 링크이고, https이며 `target="_blank"`에 `rel="noopener noreferrer"`가 있어 열린 탭이 원래 페이지를 조작할 수 없음. 그 밖에는 arXiv·OpenReview 주소(예시와 서버 분석용)뿐.
+- 브라우저 저장소: localStorage에 입력한 논문·축 내용만 저장(이전과 같음).
+- 함께 공개되는 파일: 메모·기획서·.env·백업 파일 없음.
+
+## 사람이 판단할 것
+- 영상 첫 장면에 이름·학번이 보임. YouTube 공개 범위(공개/일부 공개)는 사용자가 정할 일.
+- 이전 점검의 항목 그대로: 논문의 외부 전송, API 비용(콘솔 월 한도, 평가 후 사이트 종료), 공용 PC의 localStorage.
+
+---
+
 # 보안 점검 (2026-12-12, 3차: Q2 안내 문구·Q3 확인 창 추가 후)
 범위: 03_results/site (파일 6개: index.html, app.js, package.json, api/_lib.js, api/generate.js, api/analyze.js)
 이번 변경: app.js(안내 문구 1줄, 'AI로 분석' 확인 창 2줄), index.html(CSS 1줄). 서버 함수(api/)는 바뀌지 않았다(git diff로 확인).
