@@ -1,3 +1,28 @@
+# 보안 점검 (2026-12-12, 3차: Q2 안내 문구·Q3 확인 창 추가 후)
+범위: 03_results/site (파일 6개: index.html, app.js, package.json, api/_lib.js, api/generate.js, api/analyze.js)
+이번 변경: app.js(안내 문구 1줄, 'AI로 분석' 확인 창 2줄), index.html(CSS 1줄). 서버 함수(api/)는 바뀌지 않았다(git diff로 확인).
+
+## 확실한 문제
+확실한 문제 없음.
+
+문제를 찾지 못했다는 뜻이지, 안전하다고 보증하는 것은 아니다. 아래 항목을 확인했다.
+
+## 확인했지만 괜찮은 것
+- 비밀값: `sk-`, `apikey`, `api_key`, `password`, `secret`, `token=`, `oc=`, `key=`를 찾아봤다. 실제 키 값은 없다. `ANTHROPIC_API_KEY`는 `api/_lib.js`의 환경변수 이름과 안내 문구에만 있다.
+- 개인정보: 이메일, 전화번호 꼴의 문자열 없음. 새로 넣은 문구에도 개인정보 없음.
+- 화면에 그대로 넣는 입력: `innerHTML`, `outerHTML`, `document.write`, `insertAdjacentHTML` 사용 없음. 새 안내 문구는 `el(..., { text })`로 글자로만 넣는다. 확인 창은 고정 문구만 쓰고 사용자 입력을 넣지 않는다.
+- 외부에서 불러오는 것: 외부 스크립트, 폰트, 이미지 없음. `fetch`는 같은 사이트의 `api/generate`, `api/analyze`뿐. `http://` 주소 없음. 서버의 논문 주소 처리는 `https://`만 받는다(변경 없음).
+- 브라우저 저장소: `localStorage`에 비교 축, 논문 제목·기법·요약·핵심 포인트·칸, 논문 주소, 차별점만 저장한다. 이번 변경으로 저장 항목이 늘지 않았다. PDF 파일과 비밀값은 저장하지 않는다.
+- 함께 공개되는 파일: `site` 안에 메모, 기획서, `.env`, 백업, 숨김 파일 없음.
+- Q3 확인 창: '취소'를 누르면 서버 요청을 보내지 않고 기존 내용을 그대로 둔다(가짜 응답 테스트로 확인).
+
+## 사람이 판단할 것
+- 논문 전송: 이제 업로드 칸마다 "Claude API로 전송, 저장되지 않음, 미공개 원고는 올리지 말 것" 안내가 있다(기획서 Q2 결정). 그래도 무엇을 올릴지는 사용자의 판단이다.
+- API 요금: 서버 함수 주소는 누구나 부를 수 있다. 기획서 Q1 결정대로 Anthropic Console 월 사용 한도를 걸고, 평가 기간이 끝나면 사이트를 끌 것.
+- 공용 컴퓨터: 입력 내용이 그 브라우저의 `localStorage`에 남는다. 공용 PC에서 시연한 뒤에는 "초기화"를 누를 것.
+
+---
+
 # 보안 점검 (2026-12-08, 2차: 논문 분석 기능 추가 후)
 범위: 03_results/site (파일 6개: index.html, app.js, package.json, api/_lib.js, api/generate.js, api/analyze.js)
 

@@ -159,9 +159,10 @@ function sourceRow(entry) {
   url.value = entry.url;
   url.addEventListener("input", () => { entry.url = url.value; saveState(); });
   const btn = el("button", { type: "button", id: entry.id + "-analyze", text: "AI로 분석" });
-  btn.addEventListener("click", () => analyzeEntry(entry));
+  btn.addEventListener("click", () => analyzeEntry(entry, true));
   return el("div", { class: "source" }, [
     el("div", { class: "source-row" }, [pick, fileInput, fileName]),
+    el("p", { class: "send-note", text: "올린 파일은 분석을 위해 Claude API로 전송되며 저장되지 않습니다. 미공개 원고는 올리지 마세요." }),
     el("div", { class: "source-row" }, [el("label", { for: entry.id + "-url", class: "sr-only", text: "논문 주소" }), url, btn]),
     el("p", { class: "save-status", id: entry.id + "-status", "aria-live": "polite" })
   ]);
@@ -277,12 +278,14 @@ function readAsBase64(file) {
 }
 
 // 논문 한 편을 AI로 분석해 제목·핵심 기법·요약(축이 있으면 칸까지)을 채운다. 성공하면 true.
-async function analyzeEntry(entry) {
+async function analyzeEntry(entry, askFirst) {
   const sid = entry.id + "-status";
   if (isFile) { setStatus(sid, "AI 분석은 배포된 주소(Vercel)에서만 동작해요.", { warn: true }); return false; }
   const file = files[entry.id];
   const url = entry.url.trim();
   if (!file && !url) { setStatus(sid, "PDF를 올리거나 논문 주소를 먼저 넣어 주세요.", { warn: true }); return false; }
+  const filled = entry.method.trim() || entry.summary.trim() || entry.cells.some(c => c.trim());
+  if (askFirst && filled && !confirm("AI 분석 결과로 이 논문의 핵심 기법·요약·비교 칸을 새로 채울까요?\n지금 적힌 내용은 바뀝니다.")) return false;
   const btn = $(entry.id + "-analyze");
   if (btn) btn.disabled = true;
   setStatus(sid, modelName + "가 논문을 읽고 있어요… (보통 10~40초)", { busy: true });
