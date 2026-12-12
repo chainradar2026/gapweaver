@@ -3,6 +3,8 @@
 선행 논문을 같은 3가지 비교 축으로 정리하면, AI가 “A는 이렇고 B는 이런데, 내 연구는 이 빈틈을 메운다”는 **대비형 Related Work 문단** 초안을 써 주는 웹 도구입니다.
 
 - 배포 주소: https://gapweaver.vercel.app
+- 데모 영상(1분 13초): https://youtu.be/uKVN_YbQi8w
+- GitHub: https://github.com/chainradar2026/gapweaver
 - AI활용 및 고급실습 기말 제출과제 · GIST AI정책전략대학원 박사과정 이승기 20252044
 
 ## 할 수 있는 것
